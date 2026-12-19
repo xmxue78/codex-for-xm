@@ -1,0 +1,9 @@
+// Synthetic JPEG APP1/EXIF bytes for parser tests; not a project field photograph.
+export function makeExifPhoto({lat=[27,42,0],latRef="N",lng=[117,38,0],lngRef="E",time="2026:12:12 10:20:30",offset="+08:00",gps=true,extraOffset=""}={}){
+  const b=Buffer.alloc(4096);b.write("II",0);b.writeUInt16LE(42,2);b.writeUInt32LE(8,4);
+  const t=(id,type,value)=>({id,type,value}),ascii=value=>Buffer.from(value+"\0"),rational=values=>{const out=Buffer.alloc(values.length*8);values.forEach((n,i)=>{out.writeUInt32LE(Math.round(n*10000),i*8);out.writeUInt32LE(10000,i*8+4);});return out;};
+  const exif=[t(0x9003,2,ascii(time)),...(offset?[t(0x9011,2,ascii(offset))]:[]),...(extraOffset?[t(0x9010,2,ascii(extraOffset))]:[])],gpsTags=[t(1,2,ascii(latRef)),t(2,5,rational(lat)),t(3,2,ascii(lngRef)),t(4,5,rational(lng)),t(5,1,Buffer.from([0])),t(6,5,rational([500])),t(0x12,2,ascii("WGS-84"))],ifd0=[t(0x010f,2,ascii("Synthetic Camera")),t(0x0110,2,ascii("EXIF QA")),t(0x8769,4,null),...(gps?[t(0x8825,4,null)]:[])];
+  let cursor=8;const offsets=[];for(const tags of [ifd0,exif,...(gps?[gpsTags]:[])]){offsets.push(cursor);cursor+=2+tags.length*12+4;}
+  for(const [index,tags]of [ifd0,exif,...(gps?[gpsTags]:[])].entries()){const start=offsets[index];b.writeUInt16LE(tags.length,start);for(const [i,entry]of tags.entries()){const at=start+2+i*12;b.writeUInt16LE(entry.id,at);b.writeUInt16LE(entry.type,at+2);if(entry.id===0x8769||entry.id===0x8825){b.writeUInt32LE(1,at+4);b.writeUInt32LE(offsets[entry.id===0x8769?1:2],at+8);continue;}const unit=entry.type===5?8:1;b.writeUInt32LE(entry.value.length/unit,at+4);if(entry.value.length<=4)entry.value.copy(b,at+8);else{b.writeUInt32LE(cursor,at+8);entry.value.copy(b,cursor);cursor+=entry.value.length;}}}
+  const body=Buffer.concat([Buffer.from("Exif\0\0"),b.subarray(0,cursor)]),size=Buffer.alloc(2);size.writeUInt16BE(body.length+2);return Buffer.concat([Buffer.from([255,216,255,225]),size,body,Buffer.from([255,217])]);
+}

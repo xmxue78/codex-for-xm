@@ -1,0 +1,14 @@
+// Explicit live Open-Meteo integration probe. Uses an isolated SQLite database,
+// public example coordinates, and never sends survey fixtures to the live Site.
+import {writeFile,mkdir} from "node:fs/promises";
+import worker from "../dist/server/index.js";
+import {previewBindings} from "./preview.mjs";
+import {wxQuery,wxIdentity} from "../public/field/weather-core.mjs";
+const folder=process.argv[2];if(!folder?.startsWith("/workspace/work/"))throw new Error("Choose a task work directory for probe artifacts.");await mkdir(folder,{recursive:true});
+const env=previewBindings(),account="live-weather-probe-isolated",origin="https://field.example";
+async function call(path,body){const r=await worker.fetch(new Request(origin+"/api/field/"+path,{method:body?"POST":"GET",headers:{origin,"oai-authenticated-user-id":account,"x-survey-account":account,"content-type":"application/json"},...(body?{body:JSON.stringify(body)}:{})}),env),data=await r.json();if(r.status!==200)throw new Error(JSON.stringify({status:r.status,error:data.error}));return data;}
+const pointId=crypto.randomUUID();await call("record",{kind:"point",id:pointId,operation:crypto.randomUUID(),base:0,action:"创建",data:{code:"PUBLIC-EXAMPLE-ONLY",lat:27.7,lng:117.7,files:[]}});
+const query=wxQuery({pointId,lat:27.7,lng:117.7,elevation:null,date:"2024-03-01",soilLayer:"0_to_7cm"}),identity=await wxIdentity(query);await call("record",{kind:"weatherRequest",id:identity.id,operation:crypto.randomUUID(),base:0,action:"创建",data:{...query,code:"WX-"+identity.key,cacheKey:identity.key,files:[]}});
+const result=await call("weather/run",{requestId:identity.id});await writeFile(folder+"/live-result.json",JSON.stringify(result,null,2));const d=result.dataset;if(!d||d.summary.overall!==1)throw new Error("Live data not complete: "+JSON.stringify({job:result.job,flags:d?.flags,completeness:d?.summary?.completeness}));
+const rain90=d.raw.era5.response.daily.rain_sum.reduce((s,n)=>s+n,0),stat=d.summary.metrics.find(m=>m.key==="rain_90").value;if(Math.abs(rain90-stat)>1e-8)throw new Error("Rain accumulation differs from raw API values.");const cached=await call("weather/run",{requestId:identity.id});if(!cached.cacheHit)throw new Error("Repeated request did not use persistent cache.");const reread=await call("weather/dataset?key="+identity.key);if(reread.dataset.hash!==d.hash||reread.dataset.daily.length!==90)throw new Error("Persistent database reread did not match.");
+console.log(JSON.stringify({status:"passed",scope:"isolated SQLite with live external Open-Meteo",queryDate:query.date,start:d.daily[0].date,end:d.daily.at(-1).date,days:d.daily.length,models:d.sources.map(s=>s.model),complete:d.summary.overall,rain90,statRain90:stat,cacheHit:cached.cacheHit,databaseReadback:true,license:d.license.status,artifact:folder+"/live-result.json"}));

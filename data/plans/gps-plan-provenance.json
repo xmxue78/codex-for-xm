@@ -1,0 +1,20 @@
+{
+  "package_sha256": "77b337620bf2912f203a9ef953de273ece8c905aee0cadd747d12b49b73f8521",
+  "workbook_declared_sha256": "f2a99c8788e996c73cb472dce2b58329904de8d267e388ea19fd7938258e2922",
+  "workbook_present_in_zip": false,
+  "verified_unique_positions": 163,
+  "coordinate_system": "WGS84",
+  "csv_gpx_module_agreement": "exact numeric values at all 163 points",
+  "fungal_aliases": 52,
+  "shared_positions": 13,
+  "independent_grid": 111,
+  "independent_fungal": 39,
+  "source_files_sha256": {
+    "modules/planned-points.mjs": "7a4787cb1a46c78ea60ba7fb2024fbf003772c3393d05ace7ce8ecbb1d829348",
+    "modules/planned-map.png": "25d1b4274a896a663a315ed38552e25c4ae16335751edd957ed62797cc7ac824",
+    "wuyishan-163.csv": "902d5b1172d5a81632971c2f89cbb23273edd82d354b8f5d0181cd818fb2e327",
+    "wuyishan-163.gpx": "c82972a1e9a2fe382ec33e8706d8b5543f7c6f1c712db2bade3191291fdbede1"
+  },
+  "vegetation_map_match": "pending georeferenced readable source; no vegetation inferred from screenshot",
+  "history_policy": "old UUID and plannedId both required for retiring list display; no source records updated or deleted"
+}

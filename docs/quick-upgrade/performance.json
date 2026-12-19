@@ -1,0 +1,57 @@
+{
+  "sample_count": 3600,
+  "point_count": 163,
+  "event_count": 163,
+  "group_count": 1200,
+  "slot_count": 3600,
+  "warmups": 2,
+  "measurements": 7,
+  "summary": {
+    "quick": {
+      "baseline_median_ms": 81.108,
+      "merged_median_ms": 12.375,
+      "reduction_percent": 84.7,
+      "baseline_times_ms": [
+        119.093,
+        117.531,
+        81.108,
+        83.118,
+        78.133,
+        78.227,
+        79.106
+      ],
+      "merged_times_ms": [
+        12.464,
+        12.873,
+        12.375,
+        11.474,
+        13.142,
+        10.893,
+        12.264
+      ]
+    },
+    "progress": {
+      "baseline_median_ms": 953.195,
+      "merged_median_ms": 29.258,
+      "reduction_percent": 96.9,
+      "baseline_times_ms": [
+        1375.443,
+        987.599,
+        959.765,
+        936.075,
+        953.195,
+        900.407,
+        882.64
+      ],
+      "merged_times_ms": [
+        33.125,
+        27.336,
+        21.218,
+        40.395,
+        34.389,
+        25.77,
+        29.258
+      ]
+    }
+  }
+}

@@ -1,0 +1,552 @@
+{
+  "build": "2706fba660a047b9",
+  "required_count": 91,
+  "resources": [
+    {
+      "url": "/field/2706fba660a047b9/app.mjs",
+      "status": 200,
+      "bytes": 54996,
+      "sha256": "ea49f44378544fdd1679f5d60718a076959363c4205ca9272122dba9e2c86930"
+    },
+    {
+      "url": "/field/2706fba660a047b9/app.webmanifest",
+      "status": 200,
+      "bytes": 326,
+      "sha256": "e669f3df83e0c57c7b922b08ae1f6263e7da7280b49dc3c1d0c871dcad8a87a9"
+    },
+    {
+      "url": "/field/2706fba660a047b9/batch-model.mjs",
+      "status": 200,
+      "bytes": 3404,
+      "sha256": "1c26c964cf430809deff5cabc0ec6ba30c79789de1bb56009fb4f78b181b4970"
+    },
+    {
+      "url": "/field/2706fba660a047b9/batch.mjs",
+      "status": 200,
+      "bytes": 18198,
+      "sha256": "f74062e34e314e326d2dec835d6eb1dd0a44d8d54b087625f3a73c764ef9d954"
+    },
+    {
+      "url": "/field/2706fba660a047b9/core-progress.mjs",
+      "status": 200,
+      "bytes": 8472,
+      "sha256": "c32bb8311d7e82e9b82c560a109a8b3aeda7af6a91f3bacd49b5f709e347382d"
+    },
+    {
+      "url": "/field/2706fba660a047b9/data-export.mjs",
+      "status": 200,
+      "bytes": 12444,
+      "sha256": "9a0d400699d6147128786f99390955949fc215a75b7c9d6033ff1b213cdf2f5e"
+    },
+    {
+      "url": "/field/2706fba660a047b9/device-workspace.mjs",
+      "status": 200,
+      "bytes": 3954,
+      "sha256": "1633c3dba3255329a63adc6797afb5f691183525f7aa277aad46817921aebaae"
+    },
+    {
+      "url": "/field/2706fba660a047b9/ecology-analysis-schema.mjs",
+      "status": 200,
+      "bytes": 5272,
+      "sha256": "61a36df98c9744e49c105fbf57d8d1621ef7a23109cbf39fae7b824060a914af"
+    },
+    {
+      "url": "/field/2706fba660a047b9/ecology-analysis.mjs",
+      "status": 200,
+      "bytes": 33638,
+      "sha256": "30a5ce7997c4ac68a4dc5cf7af30c39147094e848b8711dfd3a5888cd4e1b1ca"
+    },
+    {
+      "url": "/field/2706fba660a047b9/editor.mjs",
+      "status": 200,
+      "bytes": 16235,
+      "sha256": "2dfe0da03dda39fecbdeb4bac2d4620ce6489e67968b52cf812f88298171e6dd"
+    },
+    {
+      "url": "/field/2706fba660a047b9/excel-import.mjs",
+      "status": 200,
+      "bytes": 24581,
+      "sha256": "9fb2463cc7769be9b084c6ef1ec4d22ca6ed3ae30ddac1f963bf7f62d794c858"
+    },
+    {
+      "url": "/field/2706fba660a047b9/field-kit.mjs",
+      "status": 200,
+      "bytes": 9721,
+      "sha256": "d9687def5b5762fc2e6924853a549fc9b1422f6e6aae3d6196cb9aa3d137b9d1"
+    },
+    {
+      "url": "/field/2706fba660a047b9/field-options.mjs",
+      "status": 200,
+      "bytes": 1801,
+      "sha256": "2fc6bd78a1d24ab31411e5c2950066e0e52b36b43ee593f42a81f24e0ce96e30"
+    },
+    {
+      "url": "/field/2706fba660a047b9/fungi.mjs",
+      "status": 200,
+      "bytes": 16976,
+      "sha256": "402c56075192cbd611be30bfb29481538286c17fad073dd9a2cb05131ab953ce"
+    },
+    {
+      "url": "/field/2706fba660a047b9/gps-waypoint-import.mjs",
+      "status": 200,
+      "bytes": 11267,
+      "sha256": "bf51dfd2aa11620260a065198d2f3d61aa8bc6d8fd230e5b36ee8e2aafc738ad"
+    },
+    {
+      "url": "/field/2706fba660a047b9/gps-waypoints-schema.mjs",
+      "status": 200,
+      "bytes": 8403,
+      "sha256": "6afedad5eb447efd181995a7df898c567d867d865efe999f3db9ec1ea2a3d0fb"
+    },
+    {
+      "url": "/field/2706fba660a047b9/gps-waypoints.mjs",
+      "status": 200,
+      "bytes": 21192,
+      "sha256": "f9ac3c29b2027fd3d0d7f44bd13e076917c338375e2d10edc0b03dfffc56f2e3"
+    },
+    {
+      "url": "/field/2706fba660a047b9/import-data.mjs",
+      "status": 200,
+      "bytes": 15735,
+      "sha256": "6be6ca0dce56b5fe0a29062d697f297c9e9b6d8288082c53ce94815ac0ba86bf"
+    },
+    {
+      "url": "/field/index.html",
+      "status": 200,
+      "bytes": 2627,
+      "sha256": "b558703cd666320419dcdc11522626c40e735160c2c9ae6f543d0505165bbcd4"
+    },
+    {
+      "url": "/field/2706fba660a047b9/instrument-data.mjs",
+      "status": 200,
+      "bytes": 6440,
+      "sha256": "e86271a8fb2e7bec5eb343c3fadbed26175af0a0a1b0784ecca0e2c1d517df5e"
+    },
+    {
+      "url": "/field/2706fba660a047b9/instrument-import.mjs",
+      "status": 200,
+      "bytes": 36278,
+      "sha256": "0f90f71572014939865b235addfb198c31eb766acbe55b9241d9b21f98cffb8c"
+    },
+    {
+      "url": "/field/2706fba660a047b9/instrument-schema.mjs",
+      "status": 200,
+      "bytes": 10418,
+      "sha256": "6ea7df6423fc89e1aedfb05219608696a7a4af16112aa53b42dfa64be7c9f647"
+    },
+    {
+      "url": "/field/2706fba660a047b9/inventory-schema.mjs",
+      "status": 200,
+      "bytes": 11466,
+      "sha256": "479c9647567cfd4506a3a35522b371fbebc01e94cb913f463f89cb5e77cce359"
+    },
+    {
+      "url": "/field/2706fba660a047b9/inventory.mjs",
+      "status": 200,
+      "bytes": 17619,
+      "sha256": "cee32195dcdc0b4ae8628cbe94535816b9783172b100f040ca1aead5822f6d5b"
+    },
+    {
+      "url": "/field/2706fba660a047b9/labels-export.mjs",
+      "status": 200,
+      "bytes": 7245,
+      "sha256": "05f94c5abaafa578c8d38230563425ae0dc2f976ae1db300a9cf40a476a492c6"
+    },
+    {
+      "url": "/field/2706fba660a047b9/labels.css",
+      "status": 200,
+      "bytes": 1858,
+      "sha256": "60a6718274344da2edc48d7a40c61a8f6be09ed476628bcbff516df7375fa491"
+    },
+    {
+      "url": "/field/2706fba660a047b9/labels.mjs",
+      "status": 200,
+      "bytes": 16323,
+      "sha256": "cc90899a5ad0e0cbc9662093ce366a8915171baa54a6f978c7779b8ab3ea2f50"
+    },
+    {
+      "url": "/field/2706fba660a047b9/local-account.mjs",
+      "status": 200,
+      "bytes": 2813,
+      "sha256": "de88e560c9d82bc7c5bdc41fe0e005dda2a4b1e5c86cd3b2d6316d1167e3a0b1"
+    },
+    {
+      "url": "/field/2706fba660a047b9/map-plan.mjs",
+      "status": 200,
+      "bytes": 3481,
+      "sha256": "d8d2e39c9a565b766c3de4fbde91ac370bd2f7822bdd1c2f32dd0b9dca0d2241"
+    },
+    {
+      "url": "/field/2706fba660a047b9/map.mjs",
+      "status": 200,
+      "bytes": 12172,
+      "sha256": "a343cd616c499497fa3117afda60f353faa69d25436648d2ee9822937fb5ce92"
+    },
+    {
+      "url": "/field/2706fba660a047b9/mark.svg",
+      "status": 200,
+      "bytes": 338,
+      "sha256": "21eaac4488927db1ddcee0d374a15d8f1d1ca4fbf5208aeb6bd8ff81e629b13c"
+    },
+    {
+      "url": "/field/2706fba660a047b9/microbe-sampling.mjs",
+      "status": 200,
+      "bytes": 24611,
+      "sha256": "1e14c2bec4c370b64e40d4f84039a8e951037af65e640cc334d35758e32965af"
+    },
+    {
+      "url": "/field/2706fba660a047b9/microbe-schema.mjs",
+      "status": 200,
+      "bytes": 13966,
+      "sha256": "50e05ba179b736b934962daaacddd1726e9d6629e56e70ea7247f0afe395287a"
+    },
+    {
+      "url": "/field/2706fba660a047b9/model.mjs",
+      "status": 200,
+      "bytes": 34772,
+      "sha256": "6e7690d1830e2f505e4cfdec31e08d46be4b73e074b34800cb5c5e5cb1bde72b"
+    },
+    {
+      "url": "/field/2706fba660a047b9/monitoring-schema.mjs",
+      "status": 200,
+      "bytes": 8562,
+      "sha256": "6b5a98037671720afd1283440125f2572f46ffcfa5ac2b3abdba8d4d5ffaec1c"
+    },
+    {
+      "url": "/field/2706fba660a047b9/monitoring.mjs",
+      "status": 200,
+      "bytes": 27450,
+      "sha256": "c01aef483f59aa9c6e8f526d86963c6f765df705edb4305086c4cc64260ee051"
+    },
+    {
+      "url": "/field/2706fba660a047b9/offline.mjs",
+      "status": 200,
+      "bytes": 11461,
+      "sha256": "3c0b676d59468aee9a9020d8eff4f5ec06aaf39f5fd59b773f635b3dcecb7c2c"
+    },
+    {
+      "url": "/field/2706fba660a047b9/outputs.mjs",
+      "status": 200,
+      "bytes": 13565,
+      "sha256": "82265d801c60588e449a1ef6f41c4c697d2a0f2fe759b26e3f37762f46c35e3f"
+    },
+    {
+      "url": "/field/2706fba660a047b9/park-reference.mjs",
+      "status": 200,
+      "bytes": 1891,
+      "sha256": "4e9ea508eccc3ed5da5f08784eb7bd75c014cf77fa4a7cc8d1c3880fa29ae2be"
+    },
+    {
+      "url": "/field/2706fba660a047b9/photo-gps-data.mjs",
+      "status": 200,
+      "bytes": 6947,
+      "sha256": "77f336ffd46e1231a3bc03f565c8267596622640602668123d7f7bba3a26aca4"
+    },
+    {
+      "url": "/field/2706fba660a047b9/photo-gps.mjs",
+      "status": 200,
+      "bytes": 11339,
+      "sha256": "becb10222daf86ac8fd66c3d729d65f9d0234a6eb6f473ca8d4c808ab7a0468b"
+    },
+    {
+      "url": "/field/2706fba660a047b9/plan-identities.mjs",
+      "status": 200,
+      "bytes": 19172,
+      "sha256": "c44dd6817a32205331f11927aba26616d3ea0bc54f5fa3b263d9d628489f1eb2"
+    },
+    {
+      "url": "/field/2706fba660a047b9/plan.mjs",
+      "status": 200,
+      "bytes": 5376,
+      "sha256": "06709607c94950e683ed65eefd07ca365a0aa04a5ca27dbbff2a8bf12c1a3843"
+    },
+    {
+      "url": "/field/2706fba660a047b9/planned-map.png",
+      "status": 200,
+      "bytes": 395949,
+      "sha256": "25d1b4274a896a663a315ed38552e25c4ae16335751edd957ed62797cc7ac824"
+    },
+    {
+      "url": "/field/2706fba660a047b9/planned-points.mjs",
+      "status": 200,
+      "bytes": 191769,
+      "sha256": "7a4787cb1a46c78ea60ba7fb2024fbf003772c3393d05ace7ce8ecbb1d829348"
+    },
+    {
+      "url": "/field/2706fba660a047b9/progress.mjs",
+      "status": 200,
+      "bytes": 9507,
+      "sha256": "6066e9e1957d8178101081eaafd3da50bcbda4e33ea5bfccecbd243b7f51c34f"
+    },
+    {
+      "url": "/field/2706fba660a047b9/project-access.mjs",
+      "status": 200,
+      "bytes": 8917,
+      "sha256": "ed75b58b8c0a24787328d88e10282d260cba90ea54e45511f85a833d9215b291"
+    },
+    {
+      "url": "/field/2706fba660a047b9/project-parameters-schema.mjs",
+      "status": 200,
+      "bytes": 7201,
+      "sha256": "d96e80d1d5984075b2aa1bf0b1e029a83f0a7b3aec4d5f71cfd918e7685e3b95"
+    },
+    {
+      "url": "/field/2706fba660a047b9/project-parameters.mjs",
+      "status": 200,
+      "bytes": 10490,
+      "sha256": "ea5d8a43268fc985f0fd5beffdb8bdaf267565c92f004e17bff441bedd3b6d75"
+    },
+    {
+      "url": "/field/2706fba660a047b9/quick-index.mjs",
+      "status": 200,
+      "bytes": 4535,
+      "sha256": "5fa2518dd03e5160d88c3c6754f5d678dbc6f72062e15dc18edfb7e490619dfd"
+    },
+    {
+      "url": "/field/2706fba660a047b9/quick-photo-export.mjs",
+      "status": 200,
+      "bytes": 2348,
+      "sha256": "8363c8f7ebbc4c6a4311e9dc44d7742d8889c78fc0d33d960cb30d18e5964863"
+    },
+    {
+      "url": "/field/2706fba660a047b9/quick-points.mjs",
+      "status": 200,
+      "bytes": 2638,
+      "sha256": "3bdf91833d8a9f443b631794500089eeff4721f2d5d2380f4a31fe9bf669f2dc"
+    },
+    {
+      "url": "/field/2706fba660a047b9/quick-sampling-schema.mjs",
+      "status": 200,
+      "bytes": 10706,
+      "sha256": "5a2818d5730dd3174119cde984f89fd8b1345d890ee2016396ee26b5db4e5474"
+    },
+    {
+      "url": "/field/2706fba660a047b9/quick-sampling.mjs",
+      "status": 200,
+      "bytes": 74847,
+      "sha256": "52e4b3ecae75afe1b8157ae0141ac6743bd57954d82d4ec82ec10c8943aa1873"
+    },
+    {
+      "url": "/field/2706fba660a047b9/reference-catalog.mjs",
+      "status": 200,
+      "bytes": 1640,
+      "sha256": "127ab5a8fadbb77914720bd0d3df91497d6b630ed5ed92782d69ff182a3976b4"
+    },
+    {
+      "url": "/field/2706fba660a047b9/reference-data.mjs",
+      "status": 200,
+      "bytes": 302705,
+      "sha256": "8b02494157fa2b61c73c06ff4a0cbb8c5aed29f40e71eb5c30e66faaef8f566a"
+    },
+    {
+      "url": "/field/2706fba660a047b9/reference-library.css",
+      "status": 200,
+      "bytes": 3206,
+      "sha256": "ccbcb8e2d047112fbf00bbe63837ab66158d359ff16e7d7b5fa4b6c960a8c3e0"
+    },
+    {
+      "url": "/field/2706fba660a047b9/reference-library.mjs",
+      "status": 200,
+      "bytes": 21674,
+      "sha256": "f36c9a74216b3821a4686969efce3fdba1eca34985cc38d8c06f4205c380c58c"
+    },
+    {
+      "url": "/field/2706fba660a047b9/reference-observations-data.mjs",
+      "status": 200,
+      "bytes": 264999,
+      "sha256": "cdfc37cde4c0ebc8d221d5c9fac6a649b49d2195929e8153647608c5e241fbab"
+    },
+    {
+      "url": "/field/2706fba660a047b9/references/munsell-soil-color.pdf",
+      "status": 200,
+      "bytes": 984765,
+      "sha256": "3af65a431292d3e7fad0b78bbf5e7ddf03db62f801279d7ede26cf6c01889782"
+    },
+    {
+      "url": "/field/2706fba660a047b9/research.mjs",
+      "status": 200,
+      "bytes": 15064,
+      "sha256": "019808c8940294971d7379ccc485b10df84b06c5fbe3616f21e62727e6d9adf3"
+    },
+    {
+      "url": "/field/2706fba660a047b9/sampling.mjs",
+      "status": 200,
+      "bytes": 13101,
+      "sha256": "4dbcea2b0c87176c38655a305018bfad7a6712e9d0b37cfbea192f42c7a065a7"
+    },
+    {
+      "url": "/field/2706fba660a047b9/soil-color-reference.mjs",
+      "status": 200,
+      "bytes": 10127,
+      "sha256": "ecb6c0058089b7fdfe34eb00d7997753b723b1bbebc4aeec545f1292e850db17"
+    },
+    {
+      "url": "/field/2706fba660a047b9/soil-color-schema.mjs",
+      "status": 200,
+      "bytes": 3722,
+      "sha256": "23840d5ab2fe8a78c31b710e07f03bbab95ef7240e12364557b740afb784d302"
+    },
+    {
+      "url": "/field/2706fba660a047b9/soil-color-ui.mjs",
+      "status": 200,
+      "bytes": 3916,
+      "sha256": "e27ae1856ca0fa1c5a158862134fff9798aad8e97b61eb67e1bca36e3e6f4bf2"
+    },
+    {
+      "url": "/field/2706fba660a047b9/soil-color.mjs",
+      "status": 200,
+      "bytes": 5325,
+      "sha256": "506e883012a9f0a8e112c04daea0be900befaf643c6df665c2d30601bbf37a91"
+    },
+    {
+      "url": "/field/2706fba660a047b9/standard-gallery-schema.mjs",
+      "status": 200,
+      "bytes": 13046,
+      "sha256": "538dcf028e0fc998e515bd26ecc8da254dd603a993f95b291fad75b34e254ef7"
+    },
+    {
+      "url": "/field/2706fba660a047b9/standard-gallery.mjs",
+      "status": 200,
+      "bytes": 13824,
+      "sha256": "727f9323b3497eb7979f7a8bf8bb0584b03b81e3e243545af8a5b584926c3a9f"
+    },
+    {
+      "url": "/field/2706fba660a047b9/storage.mjs",
+      "status": 200,
+      "bytes": 31399,
+      "sha256": "73b19d274e35ec957bfca903bebe2842ad73860757899efc222b0b4bcb5da5e5"
+    },
+    {
+      "url": "/field/2706fba660a047b9/strains.mjs",
+      "status": 200,
+      "bytes": 12897,
+      "sha256": "43dbd8bbe4edba7e7c3490c513020a1235057cdf75aae7c7bd6840073fc4c45f"
+    },
+    {
+      "url": "/field/2706fba660a047b9/style.css",
+      "status": 200,
+      "bytes": 51700,
+      "sha256": "96bfd632057439a811a544a36c392d40b70d66a7bd9395bea4c9918e202dd963"
+    },
+    {
+      "url": "/field/2706fba660a047b9/sync-model.mjs",
+      "status": 200,
+      "bytes": 1313,
+      "sha256": "f1645105387d587fd4b268e22d9581db7ea99343b849dec876ad4fa27a8a02c7"
+    },
+    {
+      "url": "/field/2706fba660a047b9/terrain-math.mjs",
+      "status": 200,
+      "bytes": 3465,
+      "sha256": "959a73933c8ab170f412bbfd06253fea95fe01047bd2db1168272eb650338121"
+    },
+    {
+      "url": "/field/2706fba660a047b9/terrain-schema.mjs",
+      "status": 200,
+      "bytes": 4087,
+      "sha256": "92094ca7092f9a0c52cf606ee5b31ad375974f223931f7f2df00ac0c72302d95"
+    },
+    {
+      "url": "/field/2706fba660a047b9/terrain-sensors.mjs",
+      "status": 200,
+      "bytes": 10542,
+      "sha256": "c9cfefbe76466ae291762c896aaab50eb1b1a1f49c9cdebf45a486e59791842f"
+    },
+    {
+      "url": "/field/2706fba660a047b9/training-schema.mjs",
+      "status": 200,
+      "bytes": 5779,
+      "sha256": "4f7da37026f929886af00bd7cc2d3ea20243d07c9cdc36697f781d7b0e443ed9"
+    },
+    {
+      "url": "/field/2706fba660a047b9/training.mjs",
+      "status": 200,
+      "bytes": 71338,
+      "sha256": "a6a3f882e1b84bbde5e2b7e0541ced8bad36ca2d74033f5716ff89ac561cd7a6"
+    },
+    {
+      "url": "/field/2706fba660a047b9/two-step-data.mjs",
+      "status": 200,
+      "bytes": 8471,
+      "sha256": "58427a2dff509bf7cb9ae08313a1bdd4dad4fc763eebe5d3f61d1d3547b7a6de"
+    },
+    {
+      "url": "/field/2706fba660a047b9/two-step.mjs",
+      "status": 200,
+      "bytes": 12392,
+      "sha256": "2c46080f47f05e547ebdc54dd5c413595c597fd2079c849c969c1b386a8ba9ab"
+    },
+    {
+      "url": "/field/2706fba660a047b9/ui.mjs",
+      "status": 200,
+      "bytes": 7972,
+      "sha256": "07451b5480a9ec6bf4ee5a45f21c97fb292ea9a236dbe37d2d2a4dd1a6ea41b0"
+    },
+    {
+      "url": "/field/2706fba660a047b9/vendor/cpexcel.full.mjs",
+      "status": 200,
+      "bytes": 472893,
+      "sha256": "7a7bba23b6b6f23b5c69fbb631f78d1d455f74b57e4aa54e9a2f81a8ab844964"
+    },
+    {
+      "url": "/field/2706fba660a047b9/vendor/exifr.mjs",
+      "status": 200,
+      "bytes": 75505,
+      "sha256": "71e59a46f2d09263485da3d77cd7d9bf5c6a61f69e5e7e39a22a7b8e9066001c"
+    },
+    {
+      "url": "/field/2706fba660a047b9/vendor/jsqr.mjs",
+      "status": 200,
+      "bytes": 256974,
+      "sha256": "fe9b048dd699a529dc55e2e14b556b82b85e2c72fc7a85ccce89429ba162d8e5"
+    },
+    {
+      "url": "/field/2706fba660a047b9/vendor/qrcodegen.mjs",
+      "status": 200,
+      "bytes": 45359,
+      "sha256": "21c7cf44326d45cf584864de0109129973023731de4a62c373cabd85ae0bd48f"
+    },
+    {
+      "url": "/field/2706fba660a047b9/vendor/xlsx.mjs",
+      "status": 200,
+      "bytes": 1008308,
+      "sha256": "1a0fb062ee9781b13f6687371b202aaefc53b6ce55b530c027e01f9c087b77db"
+    },
+    {
+      "url": "/field/2706fba660a047b9/views.mjs",
+      "status": 200,
+      "bytes": 53071,
+      "sha256": "d8c48da39b385fa895861483b7a633667f7f91be640c217b3ba29a0d9a459d5f"
+    },
+    {
+      "url": "/field/2706fba660a047b9/weather-core.mjs",
+      "status": 200,
+      "bytes": 12972,
+      "sha256": "f5eb394778aadfbc65caeffe153cd6be7307a52c7e074fc806d7277633fd7bf7"
+    },
+    {
+      "url": "/field/2706fba660a047b9/weather-data.mjs",
+      "status": 200,
+      "bytes": 11413,
+      "sha256": "b47e4f786c37a00ef2d1fb341aa6f40dfe1348f7c39cb30624cec560094e12e4"
+    },
+    {
+      "url": "/field/2706fba660a047b9/weather-schema.mjs",
+      "status": 200,
+      "bytes": 4065,
+      "sha256": "189659e160f32cd575686e604b68b97af6bc8e648ede39dbe7ae0c4549d23ea4"
+    },
+    {
+      "url": "/field/2706fba660a047b9/weather-ui.mjs",
+      "status": 200,
+      "bytes": 22355,
+      "sha256": "b022b545d560cef35cb803b18fd898e4e897d8673bc7b88d1459dbaeba5cc97d"
+    },
+    {
+      "url": "/field/2706fba660a047b9/weather-view.mjs",
+      "status": 200,
+      "bytes": 17737,
+      "sha256": "0c87be16acae4cb77bf07e49ebe944eb355335e12cf439b99a40fc53f41273da"
+    }
+  ]
+}

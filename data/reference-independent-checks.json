@@ -1,0 +1,94 @@
+{
+  "checkedAt": "2026-11-28",
+  "status": "final seed compared against independently checked source facts",
+  "checks": [
+    {
+      "scientificName": "Austroboletus albus",
+      "sourceUrl": "https://www.mdpi.com/2309-608X/9/8/814",
+      "doi": "10.3390/jof9080814",
+      "locator": "3.2 Taxonomy, Figures 4–6",
+      "facts": {
+        "capDiameterCm": "2–5",
+        "basidiosporesUm": "(12–)13–17(–17.5) × (6–)6.5–7.5(–8.5)",
+        "clampConnections": "absent",
+        "contextBruise": "unchanging",
+        "localityScope": "Wuyishan Nature Reserve, Jiangxi; not project field observation"
+      },
+      "imageVerified": true
+    },
+    {
+      "scientificName": "Xanthoconium violaceofuscum",
+      "sourceUrl": "https://www.mdpi.com/2309-608X/9/8/814",
+      "doi": "10.3390/jof9080814",
+      "locator": "3.2 Taxonomy, Figures 9–10",
+      "facts": {
+        "capContextBruise": "blue then black",
+        "basidiosporesUm": "7–9(–11.5) × (3.5–)3.7–5(–6)",
+        "clampConnections": "absent",
+        "localityScope": "Wuyishan Nature Reserve, Jiangxi; not project field observation"
+      },
+      "imageVerified": true
+    },
+    {
+      "scientificName": "Amanita subkitamagotake",
+      "sourceUrl": "https://www.mdpi.com/2309-608X/12/11/838",
+      "doi": "10.3390/jof12110838",
+      "locator": "3.2 Taxonomy, Figure 2",
+      "facts": {
+        "capDiameterCm": "10–13",
+        "annulus": "white to cream",
+        "volva": "white saccate",
+        "clampConnections": "present",
+        "sporePrint": "not recorded",
+        "localityScope": "Sanming, Fujian; no claimed Wuyishan occurrence"
+      },
+      "imageVerified": true
+    },
+    {
+      "scientificName": "Russula wuyishanensis",
+      "sourceUrl": "https://zenodo.org/records/20841512",
+      "doi": "10.3897/mycokeys.134.195117",
+      "locator": "Figure 4 metadata",
+      "facts": {
+        "figureSpecies": "all panels one species",
+        "panels": "A–C basidiomata; D–G basidiospores; H–U additional microscopy; V pileipellis",
+        "license": "CC BY 4.0",
+        "creators": [
+          "Ben-Jian Zhong",
+          "Hui Zeng",
+          "Sheng-Nan Wang",
+          "Jun-Qing Yan"
+        ]
+      },
+      "imageVerified": true
+    }
+  ],
+  "sourceConflicts": [
+    {
+      "scientificName": "Lactarius pallidobrunneus",
+      "sourceUrl": "https://www.mdpi.com/2309-608X/12/11/838",
+      "doi": "10.3390/jof12110838",
+      "field": "pleuropseudocystidia",
+      "detail": "Taxonomic description says abundant; comparison Note says entirely absent. Mark original source conflict, do not use this field as automatic diagnostic rule.",
+      "seedHandling": "Confirmed sourceCautions and missingFields explicitly flag conflict; no conflicting cystidia field used."
+    }
+  ],
+  "seedComparedAt": "2026-11-27T23:34:45.516253+00:00",
+  "seedComparison": [
+    {
+      "scientificName": "Austroboletus albus",
+      "result": "no substantive mismatch",
+      "note": "Seed records central spore ranges; extreme values and uncollected fields remain absent."
+    },
+    {
+      "scientificName": "Xanthoconium violaceofuscum",
+      "result": "no substantive mismatch",
+      "note": "Seed records central spore ranges; extreme values and uncollected fields remain absent."
+    },
+    {
+      "scientificName": "Amanita subkitamagotake",
+      "result": "no substantive mismatch",
+      "note": "Seed records central spore ranges; extreme values and uncollected fields remain absent."
+    }
+  ]
+}

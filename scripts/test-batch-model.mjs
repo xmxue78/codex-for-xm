@@ -1,0 +1,60 @@
+import assert from "node:assert/strict";
+import { candidateErrors, normalizedCode, orderCandidates } from "../public/field/batch-model.mjs";
+import { saveLocalBatch } from "../public/field/storage.mjs";
+
+const candidate = (kind,data) => ({ id:crypto.randomUUID(),kind,data,selected:true,warnings:[],source:"gps.gpx" });
+const point = candidate("point",{code:"P-01",lat:27.5,lng:117.75});
+const sample = candidate("sample",{code:"S-01",pointId:point.id});
+const track = candidate("track",{title:"GPS 路线",segments:[[[27.5,117.75,null,"",null]]]});
+assert.equal(candidateErrors([point,sample,track]).size,0);
+assert.equal(normalizedCode(" Ｐ-０１ "),"p-01");
+const duplicate = candidate("point",{code:"ｐ-０１",lat:27.6,lng:117.8});
+assert.equal(candidateErrors([point,duplicate]).size,2);
+assert.equal(candidateErrors([point],[{id:crypto.randomUUID(),kind:"point",data:{code:"p-01"}}]).has(point.id),true);
+assert.equal(candidateErrors([{...point,selected:false},duplicate]).size,0);
+assert.equal(candidateErrors([point,sample],[point]).has(point.id),true);
+assert.equal(candidateErrors([sample],[point]).size,0);
+assert.equal(candidateErrors([{...point,selected:false},sample]).has(sample.id),true);
+assert.equal(candidateErrors([sample]).has(sample.id),true);
+assert.equal(candidateErrors([candidate("point",{code:""})]).size,1);
+assert.equal(candidateErrors([candidate("point",{code:"待核实"})]).size,1);
+assert.equal(candidateErrors([candidate("track",{title:"",segments:track.data.segments})]).size,1);
+assert.equal(candidateErrors([candidate("point",{code:"P-02",lat:95,lng:117})]).size,1);
+assert.equal(candidateErrors([candidate("point",{code:"P-02",lat:27})]).size,1);
+assert.equal(candidateErrors([candidate("track",{title:"路线",segments:[]})]).size,1);
+const self = candidate("sample",{code:"S-02"});
+self.data.relatedId=self.id;
+assert.ok(candidateErrors([self]).get(self.id).some(message=>message.includes("不能关联本条记录")));
+const unknownTask = candidate("track",{...track.data,taskId:crypto.randomUUID()});
+assert.equal(candidateErrors([unknownTask]).has(unknownTask.id),true);
+assert.equal(candidateErrors([{...point,id:"invalid"}]).size,1);
+assert.equal(candidateErrors([point,{...point}]).size,1);
+assert.equal(candidateErrors([candidate("task",{title:"任务"})]).size,1);
+await assert.rejects(saveLocalBatch([track],[{id:crypto.randomUUID(),type:"image/jpeg",blob:new Blob(["photo"])}]),/照片需要关联至少一条所选样品或样点/);
+
+const first=candidate("sample",{code:"A"}), second=candidate("sample",{code:"B"}), third=candidate("sample",{code:"C"});
+first.data.relatedId=second.id;
+const input=[first,second];
+assert.deepEqual(orderCandidates(input),[second,first]);
+assert.deepEqual(input,[first,second]);
+assert.equal(candidateErrors(input).size,0);
+second.data.pointId=point.id;
+assert.deepEqual(orderCandidates([first,second,point]),[point,second,first]);
+assert.deepEqual(orderCandidates([first]),[first]);
+assert.throws(()=>orderCandidates([first,first]),/记录重复/);
+assert.equal(candidateErrors([first],[second]).size,0);
+
+second.data.relatedId=first.id;
+assert.throws(()=>orderCandidates([first,second]),/循环关联/);
+for (const row of [first,second]) assert.ok(candidateErrors([first,second],[point]).get(row.id).some(message=>message.includes("循环关联")));
+assert.ok(!candidateErrors([first],[second]).get(first.id));
+
+second.data.relatedId=third.id;
+third.data.relatedId=first.id;
+assert.throws(()=>orderCandidates([first,second,third]),/循环关联/);
+for (const row of [first,second,third]) assert.ok(candidateErrors([first,second,third],[point]).get(row.id).some(message=>message.includes("循环关联")));
+const dependent=candidate("sample",{code:"D",relatedId:first.id});
+assert.ok(!candidateErrors([dependent,first,second,third],[point]).has(dependent.id));
+assert.ok(!candidateErrors([first,{...second,selected:false}],[point,second]).get(first.id));
+
+console.log("PASS: candidate validation, duplicate codes, references, dependency ordering and two/three-sample cycles");

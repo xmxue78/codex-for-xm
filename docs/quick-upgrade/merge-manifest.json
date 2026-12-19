@@ -1,0 +1,112 @@
+{
+  "site": "https://wuyishan-field-survey.xmxue78.chatgpt.site/#quick",
+  "status": "待用户确认发布。原站仍为第31版。",
+  "baseline_version": 31,
+  "baseline_build": "32ab5b70478f85b9",
+  "baseline_commit": "8cd25621b16ca34e48601c71e99843e32e77113f",
+  "candidate_build": "2706fba660a047b9",
+  "files": [
+    {
+      "file": "public/field/app.mjs",
+      "package_sha256": "ea49f44378544fdd1679f5d60718a076959363c4205ca9272122dba9e2c86930",
+      "merged_sha256": "ea49f44378544fdd1679f5d60718a076959363c4205ca9272122dba9e2c86930",
+      "identical_to_package": true
+    },
+    {
+      "file": "public/field/batch.mjs",
+      "package_sha256": "f74062e34e314e326d2dec835d6eb1dd0a44d8d54b087625f3a73c764ef9d954",
+      "merged_sha256": "f74062e34e314e326d2dec835d6eb1dd0a44d8d54b087625f3a73c764ef9d954",
+      "identical_to_package": true
+    },
+    {
+      "file": "public/field/core-progress.mjs",
+      "package_sha256": "c32bb8311d7e82e9b82c560a109a8b3aeda7af6a91f3bacd49b5f709e347382d",
+      "merged_sha256": "c32bb8311d7e82e9b82c560a109a8b3aeda7af6a91f3bacd49b5f709e347382d",
+      "identical_to_package": true
+    },
+    {
+      "file": "public/field/gps-waypoint-import.mjs",
+      "package_sha256": "bf51dfd2aa11620260a065198d2f3d61aa8bc6d8fd230e5b36ee8e2aafc738ad",
+      "merged_sha256": "bf51dfd2aa11620260a065198d2f3d61aa8bc6d8fd230e5b36ee8e2aafc738ad",
+      "identical_to_package": true
+    },
+    {
+      "file": "public/field/instrument-import.mjs",
+      "package_sha256": "0f90f71572014939865b235addfb198c31eb766acbe55b9241d9b21f98cffb8c",
+      "merged_sha256": "0f90f71572014939865b235addfb198c31eb766acbe55b9241d9b21f98cffb8c",
+      "identical_to_package": true
+    },
+    {
+      "file": "public/field/microbe-sampling.mjs",
+      "package_sha256": "1e14c2bec4c370b64e40d4f84039a8e951037af65e640cc334d35758e32965af",
+      "merged_sha256": "1e14c2bec4c370b64e40d4f84039a8e951037af65e640cc334d35758e32965af",
+      "identical_to_package": true
+    },
+    {
+      "file": "public/field/microbe-schema.mjs",
+      "package_sha256": "50e05ba179b736b934962daaacddd1726e9d6629e56e70ea7247f0afe395287a",
+      "merged_sha256": "50e05ba179b736b934962daaacddd1726e9d6629e56e70ea7247f0afe395287a",
+      "identical_to_package": true
+    },
+    {
+      "file": "public/field/offline.mjs",
+      "package_sha256": "3c0b676d59468aee9a9020d8eff4f5ec06aaf39f5fd59b773f635b3dcecb7c2c",
+      "merged_sha256": "3c0b676d59468aee9a9020d8eff4f5ec06aaf39f5fd59b773f635b3dcecb7c2c",
+      "identical_to_package": true
+    },
+    {
+      "file": "public/field/quick-index.mjs",
+      "package_sha256": "1de9144668258f95c6c6b6b4e5111b85bc828cc5cefae7e032ed7e8f07d3ced8",
+      "merged_sha256": "5fa2518dd03e5160d88c3c6754f5d678dbc6f72062e15dc18edfb7e490619dfd",
+      "identical_to_package": false
+    },
+    {
+      "file": "public/field/quick-points.mjs",
+      "package_sha256": "3bdf91833d8a9f443b631794500089eeff4721f2d5d2380f4a31fe9bf669f2dc",
+      "merged_sha256": "3bdf91833d8a9f443b631794500089eeff4721f2d5d2380f4a31fe9bf669f2dc",
+      "identical_to_package": true
+    },
+    {
+      "file": "public/field/quick-sampling.mjs",
+      "package_sha256": "cad3de85961107299cc97d7999a2b5af6f7db53d18933daaa43efd9039a200f0",
+      "merged_sha256": "52e4b3ecae75afe1b8157ae0141ac6743bd57954d82d4ec82ec10c8943aa1873",
+      "identical_to_package": false
+    },
+    {
+      "file": "public/field/storage.mjs",
+      "package_sha256": "73b19d274e35ec957bfca903bebe2842ad73860757899efc222b0b4bcb5da5e5",
+      "merged_sha256": "73b19d274e35ec957bfca903bebe2842ad73860757899efc222b0b4bcb5da5e5",
+      "identical_to_package": true
+    },
+    {
+      "file": "public/field/style.css",
+      "package_sha256": "af5423915de2c6bffc1c1a4f56f5650890b5dcc6599fcd0f62c937b36a527769",
+      "merged_sha256": "21d82efe781cce83d0e33e85f84a2b41944e0fb8c3b0666d4c2f6abc749fb374",
+      "identical_to_package": false
+    },
+    {
+      "file": "public/field/views.mjs",
+      "package_sha256": "d8c48da39b385fa895861483b7a633667f7f91be640c217b3ba29a0d9a459d5f",
+      "merged_sha256": "d8c48da39b385fa895861483b7a633667f7f91be640c217b3ba29a0d9a459d5f",
+      "identical_to_package": true
+    }
+  ],
+  "preserved_plan_files": [
+    "planned-points.mjs",
+    "plan-identities.mjs",
+    "planned-map.png",
+    "field-options.mjs"
+  ],
+  "coordinate_source": "原站最新真实163点。上传的隔离预览包未复制到项目。",
+  "test_results": {
+    "pure": 412,
+    "offline_cache": 13,
+    "isolated_worker_backend": 97,
+    "total": 522,
+    "failed": 0,
+    "skipped": 0
+  },
+  "physical_device": false,
+  "actual_browser_upload": "未完成。原生文件选择器及自动上传通道未能确认文件进入网页。",
+  "database_access": "仅隔离本机数据库用于试写，正式台账无试写。"
+}

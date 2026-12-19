@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="field-build" content="__SITE_BUILD__">
+  <meta name="theme-color" content="#113e35">
+  <title>更新武夷山调查网站</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f1f6f3;color:#183b32;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:24px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom));min-height:100vh;display:grid;place-items:center}
+    main{width:min(100%,580px);background:white;border:1px solid #d4e2d9;border-radius:18px;padding:28px}h1{font-size:1.45rem;line-height:1.4;margin:0 0 18px}p{margin:12px 0}small{color:#567266}progress{width:100%;height:18px;accent-color:#155c45}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}button,a{font:inherit;min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid #b8cdc0;background:white;color:#17533c;text-decoration:none;cursor:pointer}button{background:#155c45;color:white;border-color:#155c45}button:disabled{opacity:.55;cursor:wait}#update-message{font-weight:600}#update-message[role=alert]{color:#974222}@media(max-width:480px){main{padding:22px}.actions>*{width:100%;text-align:center}}
+  </style>
+  <script src="/field/update-page.mjs" type="module"></script>
+</head>
+<body><main>
+  <h1>更新武夷山调查网站</h1>
+  <p id="update-message" aria-live="polite">正在检查最新界面，请保持联网…</p>
+  <progress id="update-progress" hidden aria-label="新版离线资料下载进度"></progress>
+  <small id="update-version"></small>
+  <p>更新只替换页面文件，保留已保存的台账、照片和待同步资料。无需清除 Safari 网站数据。</p>
+  <p>如果另一页还在填写，请先返回原页保存。更新未完成时，原有离线资料继续保留。</p>
+  <div class="actions"><button id="update-retry" type="button">重新检查并更新</button><a id="update-back" href="/#quick">返回采样页面</a></div>
+  <noscript>请在 Safari 普通窗口启用 JavaScript 后重试。</noscript>
+</main></body></html>

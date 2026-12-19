@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {terrainGravitySlope,terrainOrientationSlope,terrainCompass,terrainDirection,terrainSummary} from "../public/field/terrain-math.mjs";
+import {createTerrainController,terrainAppleInstructions} from "../public/field/terrain-sensors.mjs";
+import {terrainManualPatch} from "../public/field/terrain-schema.mjs";
+import {validateQuickData} from "../public/field/quick-sampling-schema.mjs";
+test("gravity and fused orientation measure the phone plane, including flat zero, without inventing missing readings",()=>{
+  assert.equal(terrainGravitySlope({x:0,y:0,z:9.81}),0);assert.ok(Math.abs(terrainGravitySlope({x:0,y:4.905,z:9.81*Math.cos(Math.PI/6)})-30)<1e-9);assert.equal(terrainGravitySlope({x:9.81,y:0,z:0}),90);assert.equal(terrainGravitySlope({x:null,y:0,z:0}),null);assert.equal(terrainGravitySlope({x:0,y:0,z:0}),null);assert.equal(terrainGravitySlope({x:0,y:0,z:20}),null);assert.ok(Math.abs(terrainOrientationSlope({beta:30,gamma:0})-30)<1e-9);assert.equal(terrainOrientationSlope({beta:null,gamma:0}),null);
+});
+test("compass accepts true zero and absolute frames, and rejects relative alpha, bad accuracy, tilt and face-down poses",()=>{
+  const level={beta:0,gamma:0};assert.equal(terrainCompass({...level,webkitCompassHeading:0,webkitCompassAccuracy:3}).value,0);assert.equal(terrainCompass({...level,type:"deviceorientationabsolute",alpha:90}).value,270);assert.equal(terrainCompass({...level,alpha:90,absolute:false}).value,undefined);assert.match(terrainCompass({...level,webkitCompassHeading:10,webkitCompassAccuracy:-1}).error,/未校准/);assert.match(terrainCompass({beta:35,gamma:0,webkitCompassHeading:10}).error,/水平/);assert.ok(terrainCompass({beta:180,gamma:0,webkitCompassHeading:10}).error);assert.match(terrainCompass({...level,webkitCompassHeading:0},90).error,/竖屏/);
+});
+test("circular stability handles north wrap and blocks fresh-looking isolated or stale readings",()=>{
+  const samples=Array.from({length:10},(_,i)=>({at:i*100,value:i%2?1:359,method:"手机罗盘"})),ready=terrainSummary(samples,{circular:true,now:900});assert.equal(ready.ready,true);assert.equal(terrainDirection(ready.value),"北");assert.ok(ready.spread<=1.1);assert.equal(terrainSummary(samples,{circular:true,now:2500}).ready,false);assert.equal(terrainSummary([{at:0,value:0}],{now:0}).ready,false);assert.equal(terrainSummary(Array.from({length:10},(_,i)=>({at:i*100,value:i%2?10:40})),{now:900}).ready,false);
+});
+function target(){const listeners=new Map();return {listeners,addEventListener(type,fn){if(!listeners.has(type))listeners.set(type,new Set());listeners.get(type).add(fn);},removeEventListener(type,fn){listeners.get(type)?.delete(fn);},emit(type,data={}){for(const fn of [...listeners.get(type)||[]])fn({...data,type});}};}
+function fixture(t,{orientation="granted",motion="granted",missing=false}={}){
+  const win=target(),doc=target(),dialog=target(),nodes=new Map(),patches=[],modals=[],calls=[];let clock=Date.parse("2026-12-12T00:00:00Z"),ticks;
+  Object.assign(win,{isSecureContext:true,screen:{orientation:{angle:0}},...(!missing?{DeviceOrientationEvent:{requestPermission:()=>{calls.push("orientation");return typeof orientation==="function"?orientation():Promise.resolve(orientation);}},DeviceMotionEvent:{requestPermission:()=>{calls.push("motion");return Promise.resolve(motion);}}}:{})});doc.hidden=false;doc.querySelector=selector=>selector==="#dialog"?dialog:(nodes.has(selector)?nodes.get(selector):(nodes.set(selector,{textContent:"",disabled:false}),nodes.get(selector)));
+  const c=createTerrainController({win,doc,now:()=>clock,setEvery:fn=>{ticks=fn;return 1;},clearEvery:()=>{},modal:(...args)=>modals.push(args),onApply:async(patch,scope)=>patches.push({patch,scope}),toast:()=>{}});t.after(()=>c.dispose());
+  return {win,doc,dialog,nodes,patches,modals,c,calls,setClock:value=>{clock=value;},advance:ms=>{clock+=ms;ticks?.();},emitSlope:()=>win.emit("devicemotion",{accelerationIncludingGravity:{x:0,y:4.905,z:9.81*Math.cos(Math.PI/6)},acceleration:{x:0,y:0,z:0},rotationRate:{alpha:0,beta:0,gamma:0}})};
+}
+test("Safari permission requests run together in the click gesture; offline stable captures fill slope and aspect separately",async t=>{
+  t.mock.method(globalThis,"fetch",()=>{throw new Error("offline");});let release;const permission=new Promise(resolve=>{release=resolve;}),f=fixture(t,{orientation:()=>permission});f.c.open({pointId:"point",eventId:"event",pointCode:"1"});assert.equal(f.calls.length,0);const starting=f.c.handle("terrain-start");assert.deepEqual(f.calls,["orientation","motion"]);release("granted");await starting;
+  for(let i=0;i<11;i++){f.emitSlope();f.advance(100);}await f.c.handle("terrain-capture-slope");assert.equal(f.patches[0].patch.slopeDegrees,30);assert.equal(f.patches[0].patch.aspectAzimuth,undefined);assert.equal(f.patches[0].patch.slopeMeasureMethod,"手机重力倾角");assert.equal(f.patches[0].scope.pointId,"point");
+  f.advance(2500);for(let i=0;i<11;i++){f.win.emit("deviceorientation",{beta:0,gamma:0,webkitCompassHeading:i%2?1:359,webkitCompassAccuracy:3});f.advance(100);}await f.c.handle("terrain-capture-aspect");assert.equal(f.patches[1].patch.slopeAspect,"北");assert.equal(f.patches[1].patch.aspectNorthReference,"设备北向（未核定）");assert.equal(f.patches[1].patch.slopeDegrees,undefined);assert.ok(f.patches[1].patch.aspectSensorCount>=8);f.win.screen.orientation.angle=90;await f.c.handle("terrain-capture-aspect");assert.equal(f.patches.length,2);f.win.screen.orientation.angle=0;
+  f.doc.hidden=true;f.doc.emit("visibilitychange");assert.equal(f.win.listeners.get("deviceorientation").size,0);await f.c.handle("terrain-capture-aspect");assert.equal(f.patches.length,2);
+});
+test("denied or unavailable hardware never fills zero, and motion-only permission still allows a slope",async t=>{
+  const f=fixture(t,{orientation:"denied"});f.c.open({});await f.c.handle("terrain-start");assert.match(f.nodes.get("#terrain-aspect-status").textContent,/未获方向权限/);for(let i=0;i<11;i++){f.emitSlope();f.advance(100);}await f.c.handle("terrain-capture-slope");assert.equal(f.patches.length,1);await f.c.handle("terrain-capture-aspect");assert.equal(f.patches.length,1);f.dialog.emit("close");assert.equal(f.win.listeners.get("devicemotion").size,0);
+  const unsupported=fixture(t,{missing:true});unsupported.c.open({});await unsupported.c.handle("terrain-start");await unsupported.c.handle("terrain-capture-slope");assert.equal(unsupported.patches.length,0);assert.match(unsupported.nodes.get("#terrain-permission-note").textContent,/未稳定|未提供|尚未/);
+});
+test("Apple instructions cover before travel, permission, the two poses, calibration and offline save",()=>{
+  const text=terrainAppleInstructions();for(const token of ["离线工作已就绪","Safari","运动与方向","手机背面","水平持机","下坡","磁偏角","统一保存"])assert.ok(text.includes(token),token);
+});
+test("terrain provenance survives old-client edits but manual changes clear sensor claims",()=>{
+  const base={code:"EVENT",pointId:"00000000-0000-4000-8000-000000000001",startedAt:"2026-12-12T00:00:00Z",eventStatus:"进行中",slopeDegrees:30,slopeMeasureMethod:"手机重力倾角",slopeMeasuredAt:"2026-12-12T00:00:01Z",slopeReadingSpread:.2,slopeSensorCount:10,files:[]},prior=validateQuickData("samplingEvent",base),legacy={code:base.code,pointId:base.pointId,startedAt:base.startedAt,eventStatus:"进行中",slopeDegrees:30,files:[]};assert.equal(validateQuickData("samplingEvent",legacy,prior).slopeMeasureMethod,"手机重力倾角");const changed=validateQuickData("samplingEvent",{...legacy,slopeDegrees:20},prior);assert.equal(changed.slopeMeasureMethod,"人工填写");assert.equal(changed.slopeSensorCount,null);assert.equal(terrainManualPatch("aspectAzimuth",360).slopeAspect,"北");assert.throws(()=>validateQuickData("samplingEvent",{...base,slopeSensorCount:1}),/稳定窗口/);
+});
+test("closing the sensor window while Safari asks permission never starts a late background listener",async t=>{
+  let release;const permission=new Promise(resolve=>{release=resolve;}),f=fixture(t,{orientation:()=>permission});f.c.open({});const pending=f.c.handle("terrain-start");f.dialog.emit("close");release("granted");await pending;assert.equal(f.win.listeners.get("deviceorientation")?.size||0,0);assert.equal(f.win.listeners.get("devicemotion")?.size||0,0);assert.equal(f.patches.length,0);
+});

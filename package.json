@@ -1,0 +1,21 @@
+{
+  "name": "wuyishan-field-survey",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:pure && npm run build && node --test scripts/test-cache-updates.mjs && node --test --test-concurrency=1 scripts/test-*-backend.mjs",
+    "test:pure": "node --test scripts/test-core-progress.mjs scripts/test-audit.mjs scripts/test-batch-model.mjs scripts/test-ecology-analysis.mjs scripts/test-excel-import.mjs scripts/test-field-schema.mjs scripts/test-fungi.mjs scripts/test-imports.mjs scripts/test-inventory.mjs scripts/test-labels.mjs scripts/test-labels-export.mjs scripts/test-microbe-sampling.mjs scripts/test-monitoring.mjs scripts/test-outputs.mjs scripts/test-planned-points.mjs scripts/test-plan-replacement.mjs scripts/test-progress.mjs scripts/test-project-access.mjs scripts/test-project-parameters.mjs scripts/test-reference-library.mjs scripts/test-research.mjs scripts/test-sampling.mjs scripts/test-standard-gallery.mjs scripts/test-strains.mjs scripts/test-sync-model.mjs scripts/test-training.mjs scripts/test-instrument-import.mjs scripts/test-quick-sampling.mjs scripts/test-quick-upgrade.mjs scripts/test-field-links-ui.mjs scripts/test-natural-references.mjs scripts/test-gps-waypoints.mjs scripts/test-field-plan.mjs scripts/test-offline.mjs scripts/test-data-export.mjs scripts/test-offline-storage.mjs scripts/test-soil-color.mjs scripts/test-terrain-sensors.mjs scripts/test-photo-gps.mjs scripts/test-phone-location.mjs scripts/test-two-step.mjs scripts/test-weather.mjs scripts/test-site-updates.mjs scripts/test-field-workflow.mjs",
+    "test:workflow": "node --test scripts/test-field-workflow.mjs",
+    "test:exports": "node --test scripts/test-data-export.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/preview.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "exifr": "7.1.3",
+    "fake-indexeddb": "^6.2.8"
+  }
+}
